@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="77%" cy="42%" r="55%"><stop offset="0" stop-color="#33462b"/><stop offset="1" stop-color="#10120f"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#10120f"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g opacity=".22" stroke="#b3d579" fill="none"><circle cx="930" cy="320" r="220"/><circle cx="930" cy="320" r="160" stroke-dasharray="5 9"/><circle cx="930" cy="320" r="105"/></g>
+  <circle cx="930" cy="320" r="75" fill="#d7fb72"/>
+  <text x="930" y="339" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="700" fill="#17200f">YN</text>
+  <text x="88" y="115" font-family="monospace" font-size="16" letter-spacing="4" fill="#d7fb72">COMPUTER SCIENCE &amp; ENGINEERING</text>
+  <text x="82" y="280" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-5" fill="#f1f1e9">YAWAR NAZIR</text>
+  <text x="82" y="380" font-family="Arial,sans-serif" font-size="88" font-weight="700" letter-spacing="-5" fill="#d7fb72">SHEIKH.</text>
+  <text x="88" y="475" font-family="Arial,sans-serif" font-size="26" fill="#a3a99b">Building software, web applications &amp; connected systems.</text>
+  <text x="88" y="565" font-family="monospace" font-size="14" letter-spacing="3" fill="#78836d">NMAMIT · INDIA · DEVELOPER PORTFOLIO</text>
+</svg>

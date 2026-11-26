@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yawar2756.github.io/yawar-portfolio/sitemap.xml
