@@ -206,7 +206,7 @@ body { font-size: 16px; }
 .portrait-float-card span { color: #9ba88e; font: 9px var(--mono); letter-spacing: 1px; }
 .portrait-float-card strong { font-size: 13px; letter-spacing: -.02em; }
 .portrait-float-card strong i { color: var(--acid); font-style: normal; }
-.float-card-top { top: 22%; right: 3%; animation: card-drift 6s ease-in-out infinite; }
+.float-card-top { bottom: 20%; right: 3%; animation: card-drift 6s ease-in-out infinite; }
 .float-card-bottom { bottom: 26%; left: 3%; animation: card-drift 7s ease-in-out -2s infinite reverse; }
 .hero-bottom { font-size: 9px; }
 .ticker { padding: 16px 0; }
@@ -397,7 +397,7 @@ img, svg { max-width: 100%; }
   .portrait-float-card { min-width: 126px; padding: 9px 10px; gap: 5px; }
   .portrait-float-card span { font-size: 7px; }
   .portrait-float-card strong { font-size: 10px; }
-  .float-card-top { top: 22%; right: 1%; }
+  .float-card-top { top: auto; bottom: 21%; right: 1%; }
   .float-card-bottom { bottom: 27%; left: 1%; }
   .hero-bottom { font-size: 8px; }
   .ticker { padding: 12px 0; }
