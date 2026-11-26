@@ -5,10 +5,8 @@
   const nav = document.getElementById('primaryNav');
   const progress = document.getElementById('scrollProgress');
   const year = document.getElementById('year');
-  const portrait = document.querySelector('.portrait-visual');
   const profilePhoto = document.getElementById('profilePhoto');
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  const finePointer = window.matchMedia?.('(pointer: fine)').matches ?? false;
 
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -32,11 +30,14 @@
       if (!nav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
         closeMenu();
         menuToggle.focus();
       }
     });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 680) closeMenu();
+    }, { passive: true });
   }
 
   // Reveal animations are progressive enhancement. The document stays visible
@@ -87,27 +88,19 @@
   window.addEventListener('resize', updateProgress, { passive: true });
   updateProgress();
 
-  // Very subtle portrait parallax for a mouse/trackpad. Disabled on touch and
-  // for visitors who have requested reduced motion.
-  if (portrait && !reduceMotion && finePointer) {
-    portrait.addEventListener('pointermove', (event) => {
-      const rect = portrait.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      portrait.style.setProperty('--pointer-x', `${x * 6}px`);
-      portrait.style.setProperty('--pointer-y', `${y * 6}px`);
-    });
-    portrait.addEventListener('pointerleave', () => {
-      portrait.style.setProperty('--pointer-x', '0px');
-      portrait.style.setProperty('--pointer-y', '0px');
-    });
-  }
-
   document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
     const label = btn.textContent;
-    try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied'; }
-    catch (e) { btn.textContent = btn.dataset.copy; }
-    setTimeout(() => { btn.textContent = label; }, 2000);
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      btn.textContent = 'Copied';
+      btn.setAttribute('aria-live', 'polite');
+    } catch (error) {
+      window.location.href = `mailto:${btn.dataset.copy}`;
+    }
+    window.setTimeout(() => {
+      btn.textContent = label;
+      btn.removeAttribute('aria-live');
+    }, 2000);
   }));
 
   // If GitHub is unreachable, hide the broken image and reveal the designed
@@ -118,5 +111,28 @@
   if (profilePhoto) {
     profilePhoto.addEventListener('error', showPhotoFallback, { once: true });
     if (profilePhoto.complete && profilePhoto.naturalWidth === 0) showPhotoFallback();
+  }
+
+  const navLinks = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
+  const trackedSections = navLinks
+    .map((link) => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && trackedSections.length) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+
+      navLinks.forEach((link) => {
+        const active = link.getAttribute('href') === `#${visible.target.id}`;
+        link.classList.toggle('active', active);
+        if (active) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-20% 0px -65%', threshold: [0, 0.25, 0.5] });
+
+    trackedSections.forEach((section) => sectionObserver.observe(section));
   }
 })();
