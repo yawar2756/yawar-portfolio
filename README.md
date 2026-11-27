@@ -1,13 +1,126 @@
-# Yawar Nazir Sheikh - Portfolio
+<div align="center">
+  <a href="https://yawar.is-a.dev/">
+    <img src="./og-image.png" alt="Yawar Nazir Sheikh — Developer Portfolio" width="100%" />
+  </a>
 
-Plain HTML, CSS and vanilla JS. No build step.
+  <h1>Yawar Nazir Sheikh</h1>
+  <p><strong>B.Tech Computer Science & Engineering Student · Backend & IoT Developer</strong></p>
+  <p>Building practical software, backend services, and connected IoT projects.</p>
 
-Files: index.html, style.css, script.js, favicon.svg, og-image.png/.svg
+  <p>
+    <a href="https://yawar.is-a.dev/"><strong>View Portfolio</strong></a> ·
+    <a href="https://www.linkedin.com/in/yawar99/">LinkedIn</a> ·
+    <a href="https://github.com/yawar2756">GitHub</a> ·
+    <a href="mailto:yawar2756@gmail.com">Email</a>
+  </p>
 
-Run: extract the folder, open index.html (or use VS Code Live Server).
+  <p>
+    <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+    <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
+    <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+    <img src="https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages" />
+  </p>
+</div>
 
-Deploy (GitHub Pages): upload the folder contents to a repo root, then Settings > Pages > Deploy from branch > main / root.
+---
 
-The canonical URL, Open Graph URLs, social preview image, robots.txt sitemap reference, and sitemap.xml are configured for https://yawar.is-a.dev/. Keep the Google Search Console verification HTML file in the repository root.
+## About
 
-Contact: yawar2756@gmail.com | https://github.com/yawar2756 | https://www.linkedin.com/in/yawar99/
+I'm a Computer Science and Engineering student at **NMAM Institute of Technology (NMAMIT), Nitte**. I enjoy building applications that connect software with real-world use cases, particularly backend systems and IoT solutions.
+
+My work includes Python and Flask backends, web interfaces, REST APIs, database-backed applications, and ESP-based projects. I'm currently strengthening my foundations in Data Structures, Java OOP, and problem solving.
+
+- **Primary interests:** Backend development, IoT, and web development
+- **Currently learning:** Data Structures in C, Java OOP, and Linux programming
+- **Open to:** Internships and entry-level backend or IoT opportunities
+
+## Featured Projects
+
+### 1. GPCA Smart Weather Station
+
+A co-developed IoT weather monitoring system for Government Polytechnic College, Anantnag. ESP-based devices collect environmental readings, a Flask API receives the data, and a web dashboard presents live and historical information.
+
+<p align="center">
+  <img src="./gpca-landing.png" alt="GPCA Smart Weather Station landing page" width="48%" />
+  <img src="./gpca-dashboard.png" alt="GPCA Weather Station dashboard" width="48%" />
+</p>
+
+**Technologies:** ESP8266 / ESP32 · Python · Flask · JavaScript · Supabase / PostgreSQL
+
+**Links:** [Live dashboard](https://gpca-weather-station.onrender.com/) · [Project repository](https://github.com/yawar2756/iot-weather-station)
+
+### 2. Clinic Management System
+
+A web-based clinic workflow application currently in development. The work focuses on backend logic, REST API handling, and database-backed records.
+
+**Technologies:** React · Node.js · JavaScript · REST APIs · Database
+
+**Status:** In development
+
+---
+
+## Technical Toolkit
+
+| Area | Technologies |
+|---|---|
+| Programming | C · Java · Python · JavaScript |
+| Frontend | HTML · CSS · React |
+| Backend | Flask · Node.js · REST APIs |
+| Databases | PostgreSQL · Supabase |
+| IoT & Embedded | ESP8266 · ESP32 · Arduino IDE |
+| Tools | Git · GitHub · VS Code |
+
+## About This Portfolio
+
+This repository contains the source code for my personal portfolio website. It is built with **HTML, CSS, and vanilla JavaScript**, with no build step or frontend framework required.
+
+**Live website:** [https://yawar.is-a.dev/](https://yawar.is-a.dev/)
+
+### Run locally
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/yawar2756/yawar-portfolio.git
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd yawar-portfolio
+   ```
+
+3. Open `index.html` in your browser, or run the folder with the VS Code Live Server extension.
+
+### Project structure
+
+```text
+yawar-portfolio/
+├── index.html          # Portfolio page
+├── style.css           # Styling and responsive layout
+├── script.js           # Interactive behaviour
+├── profile.png         # Profile image
+├── og-image.png        # Social preview image
+├── og-image.svg        # Vector social preview
+├── gpca-landing.png    # Project screenshot
+├── gpca-dashboard.png  # Dashboard screenshot
+├── favicon.svg         # Browser icon
+├── robots.txt          # Crawler instructions
+├── sitemap.xml         # Sitemap
+└── CNAME               # Custom domain configuration
+```
+
+## Connect
+
+<p align="center">
+  <a href="https://yawar.is-a.dev/">Portfolio</a> ·
+  <a href="https://www.linkedin.com/in/yawar99/">LinkedIn</a> ·
+  <a href="https://github.com/yawar2756">GitHub</a> ·
+  <a href="mailto:yawar2756@gmail.com">yawar2756@gmail.com</a>
+</p>
+
+---
+
+<div align="center">
+  <sub>Designed and built by Yawar Nazir Sheikh · 2026</sub>
+</div>
