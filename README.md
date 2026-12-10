@@ -124,3 +124,7 @@ yawar-portfolio/
 <div align="center">
   <sub>Designed and built by Yawar Nazir Sheikh · 2026</sub>
 </div>
+
+
+
+[![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/yawar2756/iot-weather-station?utm_source=readme&utm_medium=badge)
