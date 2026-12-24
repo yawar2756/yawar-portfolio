@@ -371,7 +371,7 @@ img, svg { max-width: 100%; }
   .site-header { height: 70px; }
   .wordmark { font-size: 22px; }
   .menu-toggle {
-    margin-left: auto; margin-right: 14px; display: flex; width: 40px; height: 40px;
+    margin-left: auto; margin-right: 14px; display: flex; width: 44px; height: 44px;
     flex-direction: column; justify-content: center; gap: 6px; align-items: center;
     border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer;
   }
@@ -379,7 +379,11 @@ img, svg { max-width: 100%; }
   .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(3.5px) rotate(45deg); }
   .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
   .primary-nav {
-    position: absolute; top: 70px; left: -18px; right: -18px; display: none; margin: 0;
+    position: absolute; top: 100%; left: -18px; right: -18px; display: none; margin: 0;
+    max-height: calc(100vh - 70px);
+    max-height: calc(100dvh - 70px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 15px 20px 20px; background: #141813; border-bottom: 1px solid var(--line);
     flex-direction: column; align-items: stretch; gap: 0;
   }
@@ -473,7 +477,7 @@ img, svg { max-width: 100%; }
   .contact-section { padding-top: 72px; padding-bottom: 72px; }
   .contact-card { min-height: 460px; padding: 40px 24px 82px; }
   .contact-card .section-index { font-size: 10px; }
-  .contact-card h2 { font-size: clamp(48px, 12.5vw, 68px); }
+  .contact-card h2 { font-size: clamp(32px, min(15vw - 13px, 12.5vw), 68px); overflow-wrap: anywhere; }
   .contact-copy { max-width: 370px; font-size: 14px; line-height: 1.8; }
   .contact-actions { gap: 10px; flex-wrap: wrap; }
   .contact-actions .button { padding-inline: 13px; gap: 12px; font-size: 11px; }
@@ -487,6 +491,7 @@ img, svg { max-width: 100%; }
 
 @media (max-width: 420px) {
   :root { --shell: calc(100% - 30px); }
+  .primary-nav { left: -15px; right: -15px; }
   .header-link { font-size: 10px; }
   .hero h1 { font-size: clamp(43px, 11.8vw, 52px); }
   .hero-visual.portrait-visual { height: 440px; min-height: 440px; }
