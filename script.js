@@ -70,69 +70,77 @@
     revealItems.forEach((item) => item.classList.add('visible'));
   }
 
-  // Reading progress indicator.
+  // Use the viewport height for the reading line, including on wide screens.
+  const sections = [...document.querySelectorAll('.primary-nav a[href^="#"]')]
+    .map(link => ({ link, target: document.getElementById(link.hash.slice(1)) }))
+    .filter(item => item.target);
+  let currentLink;
   let scrollQueued = false;
+
   const updateProgress = () => {
-    if (!progress) return;
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-    progress.style.width = `${Math.min(100, Math.max(0, percentage))}%`;
     scrollQueued = false;
-  };
-  window.addEventListener('scroll', () => {
-    if (!scrollQueued) {
-      window.requestAnimationFrame(updateProgress);
-      scrollQueued = true;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) {
+      const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = `${Math.min(100, Math.max(0, percentage))}%`;
     }
-  }, { passive: true });
-  window.addEventListener('resize', updateProgress, { passive: true });
+
+    const atEnd = scrollable > 0 && window.scrollY >= scrollable - 1;
+    const readingLine = window.innerHeight * 0.35;
+    let active = null;
+    for (const { link, target } of sections) {
+      if (atEnd || target.getBoundingClientRect().top <= readingLine) active = link;
+    }
+    if (active === currentLink) return;
+    currentLink = active;
+    for (const { link } of sections) {
+      link.classList.toggle('active', link === active);
+      if (link === active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  const scheduleUpdate = () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(updateProgress);
+  };
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('pageshow', scheduleUpdate);
   updateProgress();
 
-  document.querySelectorAll('[data-copy]').forEach((btn) => btn.addEventListener('click', async () => {
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
     const label = btn.textContent;
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy);
-      btn.textContent = 'Copied';
-      btn.setAttribute('aria-live', 'polite');
-    } catch (error) {
-      window.location.href = `mailto:${btn.dataset.copy}`;
-    }
-    window.setTimeout(() => {
-      btn.textContent = label;
-      btn.removeAttribute('aria-live');
-    }, 2000);
-  }));
+    let resetTimer;
+    let copying = false;
+    btn.setAttribute('aria-live', 'polite');
 
-  // If GitHub is unreachable, hide the broken image and reveal the designed
-  // initials fallback already present underneath it.
+    btn.addEventListener('click', async () => {
+      if (copying) return;
+      copying = true;
+      window.clearTimeout(resetTimer);
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Copied';
+      } catch {
+        // Let visitors copy manually without launching an email client.
+        window.prompt('Copy this email address:', btn.dataset.copy);
+        btn.textContent = label;
+      } finally {
+        copying = false;
+        resetTimer = window.setTimeout(() => {
+          btn.textContent = label;
+        }, 2000);
+      }
+    });
+  });
+
+  // Show the initials if the portrait cannot load.
   const showPhotoFallback = () => {
     if (profilePhoto) profilePhoto.style.display = 'none';
   };
   if (profilePhoto) {
     profilePhoto.addEventListener('error', showPhotoFallback, { once: true });
     if (profilePhoto.complete && profilePhoto.naturalWidth === 0) showPhotoFallback();
-  }
-
-  const navLinks = [...document.querySelectorAll('.primary-nav a[href^="#"]')];
-  const trackedSections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
-
-  if ('IntersectionObserver' in window && trackedSections.length) {
-    const sectionObserver = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!visible) return;
-
-      navLinks.forEach((link) => {
-        const active = link.getAttribute('href') === `#${visible.target.id}`;
-        link.classList.toggle('active', active);
-        if (active) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-    }, { rootMargin: '-20% 0px -65%', threshold: [0, 0.25, 0.5] });
-
-    trackedSections.forEach((section) => sectionObserver.observe(section));
   }
 })();
