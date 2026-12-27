@@ -16,10 +16,11 @@ assert.equal(new Set(ids).size, ids.length);
 for (const [, target] of html.matchAll(/(?:href="#|data-details="|aria-controls=")([^"]+)"/g)) {
   assert(ids.includes(target), 'Missing target ' + target);
 }
+assert.equal(html.match(/class="card-face"/g).length, data.hasPart.length);
 assert.equal(html.match(/<dialog /g).length, data.hasPart.length);
 for (const project of data.hasPart) assert(html.includes('href="' + project.url + '"'));
 
-for (const key of ['themeToggle', 'core', 'coreHelp', 'spinCore', 'resetCore']) {
+for (const key of ['themeToggle', 'core', 'coreHelp', 'spinCore', 'resetCore', 'particles']) {
   assert(ids.includes(key), 'Missing interactive control ' + key);
 }
 assert(html.includes('prefers-color-scheme: dark'));
