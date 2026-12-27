@@ -7,3 +7,14 @@ assert.equal(data.mainEntity.url,'https://yawar.is-a.dev/');
 assert.equal(data.hasPart.length,4);
 assert(html.includes('href="Yawar_Resume.pdf"'));
 for (const file of ['og-image.png','sitemap.xml','robots.txt']) assert(fs.existsSync(file));
+
+for (const [, file] of html.matchAll(/(?:src|href)="([^"#?/:]+\.(?:css|js|svg|png|pdf))/g)) {
+  assert(fs.existsSync(file), 'Missing file ' + file);
+}
+const ids = Array.from(html.matchAll(/\bid="([^"]+)"/g), match => match[1]);
+assert.equal(new Set(ids).size, ids.length);
+for (const [, target] of html.matchAll(/(?:href="#|data-details="|aria-controls=")([^"]+)"/g)) {
+  assert(ids.includes(target), 'Missing target ' + target);
+}
+assert.equal(html.match(/<dialog /g).length, data.hasPart.length);
+for (const project of data.hasPart) assert(html.includes('href="' + project.url + '"'));

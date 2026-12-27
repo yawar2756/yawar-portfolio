@@ -3,7 +3,6 @@
 
   const menuToggle = document.getElementById('menuToggle');
   const nav = document.getElementById('primaryNav');
-  const progress = document.getElementById('scrollProgress');
   const year = document.getElementById('year');
   const profilePhoto = document.getElementById('profilePhoto');
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -23,9 +22,13 @@
       menuToggle.setAttribute('aria-expanded', String(open));
       menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       nav.classList.toggle('open', open);
+      if (open) nav.querySelector('a')?.focus({preventScroll:true});
     });
 
     nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('focusin', (event) => {
+      if (!nav.contains(event.target) && event.target !== menuToggle) closeMenu();
+    });
     document.addEventListener('click', (event) => {
       if (!nav.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
     });
@@ -36,7 +39,7 @@
       }
     });
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 680) closeMenu();
+      if (window.innerWidth > 760) closeMenu();
     }, { passive: true });
   }
 
@@ -80,10 +83,7 @@
   const updateProgress = () => {
     scrollQueued = false;
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    if (progress) {
-      const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      progress.style.width = `${Math.min(100, Math.max(0, percentage))}%`;
-    }
+
 
     const atEnd = scrollable > 0 && window.scrollY >= scrollable - 1;
     const readingLine = window.innerHeight * 0.35;
@@ -132,6 +132,24 @@
           btn.textContent = label;
         }, 2000);
       }
+    });
+  });
+
+  // Native dialogs handle keyboard focus, Escape and return focus.
+  document.querySelectorAll('[data-details]').forEach((button) => {
+    const dialog = document.getElementById(button.dataset.details);
+    if (!dialog?.showModal) return;
+    button.setAttribute('aria-label', 'Project details for ' + dialog.querySelector('h3').textContent);
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      dialog.showModal();
+      dialog.scrollTop = 0;
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== dialog) return;
+      const bounds = dialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     });
   });
 

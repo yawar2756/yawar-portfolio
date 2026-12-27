@@ -51,7 +51,7 @@ A co-developed IoT weather monitoring system for Government Polytechnic College,
 
 ### 2. Clinic Management System
 
-Patients can request and reschedule visits. Doctors and clinic managers review requests and record payments. Built with Django and PostgreSQL.
+A Django and PostgreSQL training demo for booking visits, reviewing requests and simulating payments. Use fictional details only.
 
 [Clinic directory](https://clinic-directory.onrender.com/) · Private source
 
@@ -59,13 +59,13 @@ Patients can request and reschedule visits. Doctors and clinic managers review r
 
 A seven-phase study planner with 231 checkpoints, browser-based progress tracking and portable backups.
 
-[Open tracker](https://yawar2756.github.io/dsa-roadmap-tracker/) · [Source](https://github.com/yawar2756/dsa-roadmap-tracker)
+[Open tracker](https://dsa-roadmap-tracker.onrender.com/) · [Source](https://github.com/yawar2756/dsa-roadmap-tracker)
 
 ### 4. NodeLab
 
 Step through 23 operations across three linked-list structures with pointer diagrams and C examples.
 
-[Open NodeLab](https://yawar2756.github.io/Linked-List-Visualization/) · [Source](https://github.com/yawar2756/Linked-List-Visualization)
+[Open NodeLab](https://linked-list-visualization.onrender.com/) · [Source](https://github.com/yawar2756/Linked-List-Visualization)
 
 ---
 
@@ -75,7 +75,7 @@ Step through 23 operations across three linked-list structures with pointer diag
 |---|---|
 | Programming | C · Java · Python · JavaScript |
 | Frontend | HTML · CSS · React |
-| Backend | Flask · Node.js · REST APIs |
+| Backend | Django · Flask · Node.js · REST APIs |
 | Databases | PostgreSQL · Supabase |
 | IoT & Embedded | ESP8266 · ESP32 · Arduino IDE |
 | Tools | Git · GitHub · VS Code |
@@ -111,9 +111,13 @@ yawar-portfolio/
 ├── script.js           # Interactive behaviour
 ├── profile.png         # Profile image
 ├── og-image.png        # Social preview image
-├── og-image.svg        # Vector social preview
-├── gpca-landing.png    # Project screenshot
-├── gpca-dashboard.png  # Dashboard screenshot
+├── yn-core.png         # Original AI-generated chip illustration
+├── weather.png         # Dashboard with simulated readings
+├── clinic.png          # Clinic training demo
+├── nodelab.png         # Linked list visualizer
+├── roadmap.png         # DSA study planner
+├── Inter-license.txt   # License for the font embedded in style.css
+├── verify.cjs          # Asset, metadata and navigation checks
 ├── favicon.svg         # Browser icon
 ├── robots.txt          # Crawler instructions
 ├── sitemap.xml         # Sitemap
