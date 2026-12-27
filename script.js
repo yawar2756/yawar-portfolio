@@ -42,6 +42,7 @@
       menuToggle.setAttribute('aria-expanded', String(open));
       menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       nav.classList.toggle('open', open);
+      if (open) positionDot();
       if (open) nav.querySelector('a')?.focus({preventScroll:true});
     });
 
@@ -107,6 +108,22 @@
   let currentLink;
   let scrollQueued = false;
 
+  // Layout coordinates stay stable while the magnetic hover moves a link.
+  function positionDot(animate = false) {
+    nav.classList.toggle('gliding', animate);
+    nav.classList.toggle('has-section', !!currentLink);
+    if (!currentLink || !nav.offsetWidth) return;
+    nav.style.setProperty('--dot-x', (currentLink.offsetLeft + currentLink.offsetWidth / 2) + 'px');
+    nav.style.setProperty('--dot-y', (currentLink.offsetTop + currentLink.offsetHeight / 2) + 'px');
+  }
+  if ('ResizeObserver' in window) {
+    const align = new ResizeObserver(() => positionDot());
+    align.observe(nav);
+    sections.forEach(({link}) => align.observe(link));
+  } else {
+    window.addEventListener('resize', () => positionDot());
+  }
+
   const updateProgress = () => {
     scrollQueued = false;
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
@@ -126,7 +143,9 @@
       if (scrollable > 0 && window.scrollY >= start - 1) active = link;
     });
     if (active === currentLink) return;
+    const animate = !!currentLink && !!active;
     currentLink = active;
+    positionDot(animate);
     for (const { link } of sections) {
       link.classList.toggle('active', link === active);
       if (link === active) link.setAttribute('aria-current', 'location');
