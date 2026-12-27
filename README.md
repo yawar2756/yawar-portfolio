@@ -145,3 +145,13 @@ yawar-portfolio/
 The theme starts with the device preference. The header toggle saves a light or dark preference in local storage and syncs open tabs. If browser storage is blocked, the toggle still works for this page.
 
 The chip is drawn locally with an orthographic projection on Canvas. The chip turns once every 48 seconds while visible. Pause or resume with the control beside Reset. Drag horizontally to rotate, click or tap to separate the layers, and use the reset button to restore the initial view. With keyboard focus on the chip, use the arrow keys to adjust the angle, Enter or Space to separate the layers, and Home to reset. Reduced motion disables automatic movement and easing.
+
+## Portfolio measurements
+
+[Visit totals](https://hits.sh/yawar.is-a.dev/visits/) count a visit once per browser tab while session storage is available. The following totals combine case study opens, demo launches and repository clicks for each project.
+
+[Weather](https://hits.sh/yawar.is-a.dev/weather/) · [Clinic](https://hits.sh/yawar.is-a.dev/clinic/) · [NodeLab](https://hits.sh/yawar.is-a.dev/nodelab/) · [Roadmap](https://hits.sh/yawar.is-a.dev/roadmap/)
+
+These public counters are estimates. Blockers, bots and repeat clicks can affect the totals. The script respects Do Not Track and Global Privacy Control. It omits credentials, referrers, query strings and form fields.
+
+The four standalone case studies are listed in sitemap.xml. Run node verify.cjs after editing projects to check the home page, article metadata, images and sitemap together. Toolkit icons use Font Awesome Free 6.4.0 by @fontawesome under CC BY 4.0. See [the license](icons-license.txt).

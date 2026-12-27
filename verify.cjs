@@ -18,7 +18,24 @@ for (const [, target] of html.matchAll(/(?:href="#|data-details="|aria-controls=
 }
 assert.equal(html.match(/class="card-face"/g).length, data.hasPart.length);
 assert.equal(html.match(/<dialog /g).length, data.hasPart.length);
-for (const project of data.hasPart) assert(html.includes('href="' + project.url + '"'));
+const sitemap = fs.readFileSync('sitemap.xml','utf8');
+for (const project of data.hasPart) {
+  const page = new URL(project.url).pathname.slice(1);
+  assert(html.includes('href="' + page + '"'));
+  assert(sitemap.includes('<loc>' + project.url + '</loc>'));
+  const article = fs.readFileSync(page,'utf8');
+  const metadata = JSON.parse(article.split('application/ld+json">')[1].split('</script>')[0]);
+  assert.equal(metadata.url,project.url);
+  assert.equal(metadata.headline,project.name);
+  assert(article.includes('href="' + metadata.about.url + '"'));
+  assert(article.includes('class="flow"'));
+  assert(article.includes('rel="canonical" href="' + project.url + '"'));
+  assert(fs.existsSync(new URL(metadata.image).pathname.slice(1)));
+}
+assert(fs.existsSync('inter.woff2'));
+assert.equal(html.match(/class="case-shot"/g).length,4);
+assert.equal(html.match(/data-group="/g).length,17);
+assert(html.includes('name="_honey"'));
 
 for (const key of ['themeToggle', 'core', 'coreHelp', 'spinCore', 'resetCore', 'particles']) {
   assert(ids.includes(key), 'Missing interactive control ' + key);

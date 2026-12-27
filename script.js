@@ -89,7 +89,7 @@
     }, {rootMargin:'0px 0px -3% 0px'});
     document.querySelectorAll([
       '.intro > *', '.heading', '.project', '.portrait', '.story > *',
-      '.tools > *', '.experience h2', '.experience li', 'footer .wrap > *'
+      '#toolkit', '.experience h2', '.experience li', 'footer .wrap > *'
     ].join(',')).forEach(item => observer.observe(item));
     document.addEventListener('focusin', e => {
       for (const [element, animation] of activeAnimations) {
@@ -193,7 +193,7 @@
   document.querySelectorAll('[data-details]').forEach((button) => {
     const dialog = document.getElementById(button.dataset.details);
     if (!dialog?.showModal) return;
-    button.setAttribute('aria-label', 'Project details for ' + dialog.querySelector('h3').textContent);
+    button.setAttribute('aria-label', 'Case study for ' + dialog.querySelector('h3').textContent);
     button.hidden = false;
     button.addEventListener('click', () => {
       dialog.showModal();
@@ -472,6 +472,12 @@
     schedule();
   };
   function tick(now){
+    // Idle rotation needs fewer redraws than a drag or layer transition.
+    if (last && !drag && !paused && now >= resumeAt && Math.abs(split-gap)<.001 &&
+        Math.abs(dx)+Math.abs(dy)<.001 && now-last<30 && !motion.matches) {
+      frame=requestAnimationFrame(tick);
+      return;
+    }
     const dt = last ? Math.min(50,now-last) : 16;
     last=now;
     const rotating = !motion.matches && !paused && !drag && now >= resumeAt;
@@ -783,4 +789,75 @@
   root.addEventListener('pointerleave',reset);
   document.addEventListener('focusin',e=>{if(e.target.closest('dialog')) reset()});
   enabled.addEventListener('change',reset);
+})();
+
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const filters = document.querySelector('.filters');
+  const skills = [...document.querySelectorAll('.skills span')];
+  filters.hidden = false;
+  filters.addEventListener('click',event=>{
+    const button = event.target.closest('[data-filter]');
+    if (!button || button.getAttribute('aria-pressed')==='true') return;
+    filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    let index=0;
+    for (const skill of skills) {
+      skill.hidden = button.dataset.filter!=='-1' && skill.dataset.group!==button.dataset.filter;
+      if (!skill.hidden && !reduced.matches) {
+        skill.animate?.([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],
+          {duration:280,delay:Math.min(index++,8)*22,easing:'ease-out',fill:'backwards'});
+      }
+    }
+  });
+
+  const rail=document.querySelector('.experience ol');
+  const rows=[...rail.children];
+  let queued=false;
+  function progress(){
+    queued=false;
+    const box=rail.getBoundingClientRect();
+    if ((box.top>innerHeight || box.bottom<0) && rail.style.getPropertyValue("--progress") === (box.top>0?"0":"1")) return;
+    const y=innerHeight*.58-box.top;
+    const fraction=reduced.matches?1:Math.min(1,Math.max(0,(y-11)/(box.height-11)));
+    rail.style.setProperty('--progress',fraction);
+    rows.forEach(row=>row.classList.toggle('reached',reduced.matches || row.offsetTop+parseFloat(getComputedStyle(row).paddingTop)+11<=y));
+  }
+  function schedule(){
+    if (!queued){queued=true;requestAnimationFrame(progress)}
+  }
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  reduced.addEventListener('change',schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  progress();
+
+  const form=document.querySelector('#inquiry');
+  const message=form.elements.message;
+  message.addEventListener('input',()=>message.setCustomValidity(message.value.trim().length<10?'Please enter at least 10 characters.':''));
+  const status=form.querySelector('[role="status"]');
+  const body=()=>message.value.trim()+'\n\n'+form.elements.namedItem('name').value.trim()+'\n'+form.elements.email.value.trim();
+  const recipient=document.querySelector('.mail a').href;
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if (form.elements._honey.value) return;
+    const url=recipient+'?subject=Portfolio%20inquiry&body='+encodeURIComponent(body());
+    if (url.length>1950) {
+      status.textContent='This draft is too long for some email apps. Copy the message and email me directly.';
+      return;
+    }
+    status.textContent='Send the draft in your email app. If it didn’t open, copy the message and use the address above.';
+    window.location.href=url;
+  });
+  document.querySelector('#draft').addEventListener('click',async()=>{
+    if (!form.reportValidity() || form.elements._honey.value) return;
+    try {
+      await navigator.clipboard.writeText(body());
+      status.textContent='Message copied. Paste it into an email to '+recipient.slice(7)+'.';
+    } catch {
+      message.focus();
+      message.select();
+      status.textContent='Copy the selected message and email me directly.';
+    }
+  });
+  form.hidden=false;
 })();
