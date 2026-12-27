@@ -652,3 +652,90 @@
   reduced.addEventListener('change',resize);
   resize();
 })();
+
+// Keep the click point exact while the halo and controls ease into place.
+(() => {
+  const enabled = matchMedia('(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)');
+  if (!CSS.supports('translate','1px')) return;
+  const root = document.documentElement;
+  const cursor = document.createElement('div');
+  cursor.className = 'cursor';
+  cursor.setAttribute('aria-hidden','true');
+  const halo = cursor.appendChild(document.createElement('span'));
+  document.body.append(cursor);
+  const offsets = new Map();
+  let active, x, y, hx, hy, frame, last;
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function draw(now) {
+    frame = 0;
+    const ease = 1 - Math.exp(-Math.min(50, now-last || 16)/65);
+    last = now;
+    hx += (x-hx)*ease;
+    hy += (y-hy)*ease;
+    halo.style.translate = (hx-x)+'px '+(hy-y)+'px';
+    if (Math.hypot(hx-x,hy-y) > .1) schedule();
+    for (const [el, pos] of offsets) {
+      let dx = 0, dy = 0;
+      if (el === active) {
+        const rect = el.getBoundingClientRect();
+        // Remove the previous displacement to avoid a feedback loop.
+        dx = Math.tanh((x-rect.left+pos.x-rect.width/2)/40)*6;
+        dy = Math.tanh((y-rect.top+pos.y-rect.height/2)/22)*4;
+      }
+      pos.x += (dx-pos.x)*ease;
+      pos.y += (dy-pos.y)*ease;
+      el.style.translate = pos.x+'px '+pos.y+'px';
+      if (Math.hypot(dx-pos.x,dy-pos.y) > .04) schedule();
+      else if (el !== active) {
+        el.style.removeProperty('translate');
+        offsets.delete(el);
+      }
+    }
+  }
+  function reset() {
+    if (x === undefined) return;
+    root.classList.remove('custom-pointer');
+    cursor.classList.remove('hot','pressed');
+    cancelAnimationFrame(frame);
+    frame = 0;
+    x = active = undefined;
+    for (const el of offsets.keys()) el.style.removeProperty('translate');
+    offsets.clear();
+  }
+  function track(e) {
+    if (!enabled.matches || e.pointerType !== 'mouse' ||
+        e.target.closest('#core, dialog, input, textarea, [contenteditable]') ||
+        document.querySelector('dialog[open]')) return reset();
+    if (x === undefined) {
+      hx = e.clientX;
+      hy = e.clientY;
+      halo.style.translate = '0px 0px';
+      root.classList.add('custom-pointer');
+    }
+    x = e.clientX;
+    y = e.clientY;
+    cursor.style.transform = 'translate3d('+x+'px,'+y+'px,0)';
+    const control = e.target.closest('a[href],button:enabled');
+    cursor.classList.toggle('hot',!!control);
+    cursor.classList.toggle('pressed',!!(e.buttons & 1));
+    active = control?.matches('.preview') ? control.querySelector('span') : control;
+    if (active && !offsets.has(active)) offsets.set(active,{x:0,y:0});
+    schedule();
+  }
+  for (const event of ['pointermove','pointerdown','pointerup'])
+    window.addEventListener(event,track,{passive:true});
+  window.addEventListener('scroll',()=>{
+    if (active) {
+      active = null;
+      cursor.classList.remove('hot');
+      schedule();
+    }
+  },{passive:true});
+  for (const event of ['blur','keydown','pointercancel','pagehide','dragstart'])
+    window.addEventListener(event,reset);
+  root.addEventListener('pointerleave',reset);
+  document.addEventListener('focusin',e=>{if(e.target.closest('dialog')) reset()});
+  enabled.addEventListener('change',reset);
+})();
