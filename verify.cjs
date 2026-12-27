@@ -33,7 +33,17 @@ for (const project of data.hasPart) {
   assert(fs.existsSync(new URL(metadata.image).pathname.slice(1)));
 }
 assert(fs.existsSync('inter.woff2'));
-assert.equal(html.match(/class="case-shot"/g).length,4);
+for (const dialog of html.matchAll(/<dialog [^]*?<\/dialog>/g)) {
+  assert(dialog[0].includes('class="case-shot"'), 'Missing case study screenshot');
+}
+for (const page of [html, fs.readFileSync('work-weather.html','utf8')]) {
+  for (const [,file,w,h] of page.matchAll(/src="(gpca-[^"]+\.png)" width="(\d+)" height="(\d+)"/g)) {
+    const png = fs.readFileSync(file);
+    assert.equal(png.readUInt32BE(16),Number(w),file);
+    assert.equal(png.readUInt32BE(20),Number(h),file);
+  }
+  assert(page.includes('gpca-history.png') && page.includes('gpca-overview.png'));
+}
 assert.equal(html.match(/data-group="/g).length,17);
 assert(html.includes('name="_honey"'));
 

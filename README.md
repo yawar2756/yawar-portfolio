@@ -38,16 +38,16 @@ My work includes Python and Flask backends, web interfaces, REST APIs, database-
 
 ### 1. GPCA Smart Weather Station
 
-A co-developed IoT weather monitoring system for Government Polytechnic College, Anantnag. ESP-based devices collect environmental readings, a Flask API receives the data, and a web dashboard presents live and historical information.
+Muhammad Yaseen and I built the original campus station for Government Polytechnic College Anantnag. The dashboard now works with or without an ESP8266. It separates sensor readings, Open-Meteo estimates and simulated data, with a seven-day forecast, interactive map, historical charts and CSV or printable reports.
 
 <p align="center">
-  <img src="./gpca-landing.png" alt="GPCA Smart Weather Station landing page" width="48%" />
-  <img src="./gpca-dashboard.png" alt="GPCA Weather Station dashboard" width="48%" />
+  <img src="./gpca-overview.png" alt="GPCA dashboard and forecast" width="48%" />
+  <img src="./gpca-history.png" alt="Weather history and map" width="48%" />
 </p>
 
-**Technologies:** ESP8266 / ESP32 · Python · Flask · JavaScript · Supabase / PostgreSQL
+**Technologies** · Flask · PostgreSQL · JavaScript · Leaflet · Open-Meteo · ESP8266
 
-**Links:** [Live dashboard](https://gpca-weather-station.onrender.com/) · [Project repository](https://github.com/yawar2756/iot-weather-station)
+[Live dashboard](https://gpca-weather-station.onrender.com/dashboard) · [Virtual IoT](https://gpca-weather-station.onrender.com/dashboard?source=virtual) · [Case study](https://yawar.is-a.dev/work-weather.html) · [Project repository](https://github.com/yawar2756/iot-weather-station)
 
 ### 2. Clinic Management System
 
@@ -112,7 +112,8 @@ yawar-portfolio/
 ├── profile.png         # Profile image
 ├── og-image.png        # Social preview image
 ├── yn-core.png         # Original AI-generated chip illustration
-├── weather.png         # Dashboard with simulated readings
+├── gpca-overview.png   # Weather dashboard and forecast
+├── gpca-history.png    # Historical charts and map
 ├── clinic.png          # Clinic training demo
 ├── nodelab.png         # Linked list visualizer
 ├── roadmap.png         # DSA study planner
