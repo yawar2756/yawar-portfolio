@@ -189,7 +189,7 @@
       <div class="projects"><article class="project reveal" data-project="weather">
     <div class="card-face">
     <a class="preview" href="https://gpca-weather-station.onrender.com/" aria-label="Open GPCA Weather Station demo" target="_blank" rel="noopener noreferrer">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="weather.webp" width="1200" height="700" decoding="async" alt="GPCA Weather Station dashboard with simulated readings"></div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="weather.png" width="1200" height="700" decoding="async" alt="GPCA Weather Station dashboard with simulated readings"></div>
       <span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </a>
     <div class="project-head"><h3>GPCA Weather Station</h3></div>
@@ -201,7 +201,7 @@
       <form method="dialog"><button aria-label="Close details" autofocus><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
       <div class="case-body"><small>IoT · Weather monitoring</small><h3 id="title0">GPCA Weather Station</h3>
       <p>Muhammad Yaseen and I built this station for Government Polytechnic College Anantnag. An ESP8266 sends temperature, humidity, wind speed, rain and light readings to a Flask API.</p>
-      <img class="case-shot" src="weather.webp" width="1200" height="700" loading="lazy" decoding="async" alt="Weather dashboard with sensor readings and historical charts">
+      <img class="case-shot" src="weather.png" width="1200" height="700" loading="lazy" decoding="async" alt="Weather dashboard with sensor readings and historical charts">
       <h4>The challenge</h4><p>A station can go offline while its last temperature still looks perfectly plausible. How can a reader tell whether the measurement is fresh?</p>
       <h4>How it works</h4><div class="flow"><span>ESP8266</span><b aria-hidden="true">→</b><span>Flask API</span><b aria-hidden="true">→</b><span>Dashboard</span></div><p>The dashboard checks for new readings every 10 seconds. When the connection drops, it labels cached readings so an old measurement can’t be mistaken for a current one.</p><h4>Try it</h4><p>Switch between 12 hours and 7 days to compare the low, mean and high temperatures for each range.</p>
       <div class="project-links"><a href="https://gpca-weather-station.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/yawar2756/iot-weather-station" target="_blank" rel="noopener noreferrer">Source code <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="work-weather.html">Full page ↗</a></div></div>
