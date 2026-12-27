@@ -162,3 +162,316 @@
     if (profilePhoto.complete && profilePhoto.naturalWidth === 0) showPhotoFallback();
   }
 })();
+
+
+// The theme is resolved in the head before paint. Follow the OS until a choice is saved.
+(() => {
+  const root = document.documentElement;
+  const toggle = document.querySelector('#themeToggle');
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let preference, timeout;
+  try { preference = localStorage.getItem('yn-theme'); } catch {}
+  function apply(animate = true) {
+    const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+    if (animate && !reduced.matches) {
+      root.classList.add('theme-changing');
+      clearTimeout(timeout);
+      timeout = setTimeout(() => root.classList.remove('theme-changing'), 300);
+    }
+    root.dataset.theme = dark ? 'dark' : 'light';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#101113' : '#f8f8f5';
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    root.dispatchEvent(new Event('themechange'));
+  }
+  apply(false);
+  toggle.hidden = false;
+  toggle.onclick = () => {
+    preference = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('yn-theme', preference); } catch {}
+    apply();
+  };
+  system.addEventListener('change', () => apply());
+  window.addEventListener('storage', e => {
+    if (e.key === 'yn-theme' || e.key === null) {
+      preference = e.newValue;
+      apply();
+    }
+  });
+})();
+
+// Orthographic assembly. Each board is drawn in its own local XY plane.
+// World Z projects vertically. Layers stay ordered over the allowed elevation range.
+(() => {
+  const root = document.documentElement;
+  const chip = document.querySelector('#core');
+  const canvas = chip.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const hint = document.querySelector('#coreHelp');
+  const tools = hint.parentElement;
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!ctx || !ctx.roundRect) {
+    const fallback = new Image();
+    fallback.src = 'yn-core.png';
+    fallback.alt = 'YN chip';
+    chip.replaceWith(fallback);
+    return;
+  }
+  const start = Math.PI / 4;
+  let yaw = start, pitch = .5, gap = 0, angle = start, elevation = .5, split = 0;
+  let dx = 0, dy = 0, drag, moved = false, frame = 0, last = 0;
+  let c, s, tilt, vertical;
+  const limit = (n,min,max) => Math.max(min,Math.min(max,n));
+  const gradient = (x,y,X,Y,colors) => {
+    const g = ctx.createLinearGradient(x,y,X,Y);
+    colors.forEach((color,i) => g.addColorStop(i/(colors.length-1),color));
+    return g;
+  };
+  function disc(x,y,r,fill) {
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle = fill; ctx.fill();
+  }
+  function plane(y,draw) {
+    ctx.save();
+    ctx.transform(c,s*tilt,-s,c*tilt,300,y);
+    draw();
+    ctx.restore();
+  }
+  function square(r,corner,fill,edge) {
+    ctx.beginPath(); ctx.roundRect(-r,-r,r*2,r*2,corner);
+    ctx.fillStyle = fill; ctx.fill();
+    if (edge) { ctx.strokeStyle = edge; ctx.lineWidth = 1.6; ctx.stroke(); }
+  }
+  function glow(y,rx,ry,color) {
+    ctx.save(); ctx.translate(300,y); ctx.scale(rx,ry);
+    const g = ctx.createRadialGradient(0,0,0,0,0,1);
+    g.addColorStop(0,color); g.addColorStop(1,'transparent');
+    disc(0,0,1,g); ctx.restore();
+  }
+  // Sample each curved corner and stretch the visible perimeter down to form the walls.
+  function casing(y,r,radius,height,colors,ribs=false) {
+    const w = (r-radius)*(Math.abs(c)+Math.abs(s))+radius;
+    const metal = gradient(300-w,y,300+w,y,colors);
+    const pts = [];
+    for (let side=0;side<4;side++) {
+      const a = side*Math.PI/2;
+      const u = (r-radius)*(side===0 || side===3 ? 1 : -1);
+      const v = (r-radius)*(side<2 ? 1 : -1);
+      for (let j=0;j<=12;j++) {
+        const x = u+radius*Math.cos(a+j*Math.PI/24);
+        const z = v+radius*Math.sin(a+j*Math.PI/24);
+        pts.push([300+c*x-s*z,y+tilt*(s*x+c*z)]);
+      }
+    }
+    ctx.beginPath();
+    for(let i=0;i<pts.length;i++){
+      const [x1,y1]=pts[i], [x2,y2]=pts[(i+1)%pts.length];
+      if(x1<=x2) continue;
+      ctx.moveTo(x1,y1-.6); ctx.lineTo(x2,y2-.6);
+      ctx.lineTo(x2,y2+height); ctx.lineTo(x1,y1+height); ctx.closePath();
+    }
+    ctx.fillStyle=metal; ctx.fill();
+    if(!ribs) return;
+    for(let i=0;i<4;i++) {
+      const a=yaw+i*Math.PI/2, f=Math.cos(a);
+      if(f<=0) continue;
+      const t=Math.sin(a);
+      for(let x=-r+radius+7;x<r-radius-4;x+=7.5){
+        const px=300+x*f-r*t, py=y+(x*t+r*f)*tilt;
+        ctx.fillStyle='#060609';ctx.fillRect(px,py+3,4*f,height-3);
+        ctx.fillStyle='#ffffff42';ctx.fillRect(px,py+3,1.1*f,height-4);
+      }
+    }
+  }
+  // Static artwork is rasterized once on a high-resolution texture for each physical face.
+  function texture(draw) {
+    const img=document.createElement('canvas'); img.width=img.height=1024;
+    const g=img.getContext('2d'); g.translate(512,512);g.scale(3,3);
+    draw(g);
+    return () => ctx.drawImage(img,-512/3,-512/3,1024/3,1024/3);
+  }
+  function routes(g,hot){
+    for(let i=0;i<4;i++){
+      g.rotate(Math.PI/2);
+      for(let j=-8;j<=8;j++){
+        const x=j*15, d=j%3*4;
+        g.lineWidth=hot?1.65:1;
+        g.strokeStyle=hot?'#ffb348':'#b68a55';
+        g.beginPath();g.moveTo(x,146);g.lineTo(x,118+d);
+        g.lineTo(x*.72,118+d-Math.abs(x*.28));g.lineTo(x*.72,55);
+        g.stroke();
+        g.fillStyle=hot?'#ffd789':'#efc582';
+        g.beginPath();g.arc(x,146,2.6,0,Math.PI*2);g.fill();
+        if(!hot && j%2===0){
+          g.fillStyle='#08080a';g.fillRect(x-9,122,19,12);
+          g.fillStyle='#c2b8ac';g.fillRect(x-8,122,16,9);
+          g.fillStyle='#4c4947';g.fillRect(x-5,122,10,9);
+        }
+      }
+    }
+  }
+  const baseArt=texture(g=>routes(g,false));
+  const circuitArt=texture(g=>{
+    routes(g,true);
+    for(let j=0;j<5;j++){
+      const r=52-j*6;g.strokeStyle='#ffd391';g.strokeRect(-r,-r,r*2,r*2);
+    }
+  });
+  const coverArt=texture(g=>{
+    let seed=372;
+    const random=()=> (seed=seed*16807%2147483647)/2147483647;
+    for(let i=0;i<72000;i++){
+      g.fillStyle=i%2?'#ffffff0d':'#00000024';
+      g.fillRect(random()*300-150,random()*300-150,.61,.72);
+    }
+    g.rotate(-start);
+    g.scale(1,1.36);
+    g.font='900 98px Arial, sans-serif';g.textAlign='center';
+    g.fillStyle='#f8f8f5';g.fillText('YN',-11,34);
+    g.fillStyle='#ff6019';g.fillRect(65,16,18,18);
+  });
+  const steel=['#444449','#f9f8f4','#868581','#dedddb','#686865','#faf8ef','#88898b'];
+  const graphite=['#101012','#434345','#171719','#0d0d10','#36363a','#111114','#343437'];
+  function draw(){
+    const dark=root.dataset.theme==='dark';
+    const scale=canvas.width/600;
+    ctx.setTransform(scale,0,0,scale,0,0);
+    ctx.clearRect(0,0,600,600);
+    // Keep the pin tips above the controls even at the steepest viewing angle.
+    const zoom=1-gap*.061-Math.max(0,pitch-.5)*.19;
+    ctx.translate(300,290-12*gap);
+    ctx.scale(zoom,zoom);
+    ctx.translate(-300,-290);
+    c=Math.cos(yaw);s=Math.sin(yaw);tilt=pitch;vertical=Math.sqrt(1-tilt*tilt);
+    const top=291-(133+45*gap)*vertical, mid=304, base=293+(106+42*gap)*vertical;
+    glow(base+95,222,66,dark?'#000':'#17121a62');
+    glow(mid,310,245,dark?'#ff521164':'#ff813530');
+    const gold=gradient(0,base-80,0,base+160,['#785538','#e5cf9c','#674322','#ecc781']);
+
+    for(let i=0;i<4;i++){
+      const a=yaw+i*Math.PI/2, f=Math.cos(a), t=Math.sin(a);
+      for(let x=-142;x<=142;x+=12){
+        const X=300+f*x-150*t,Y=base+(t*x+150*f)*tilt;
+        ctx.fillStyle=gold;ctx.fillRect(X-2.7,Y,5.4,49*vertical);
+        ctx.fillStyle='#ffe4b4';ctx.fillRect(X-1.8,Y,1.5,49*vertical);
+      }
+    }
+    casing(base,165,15,14*vertical,graphite);
+    plane(base,()=>{
+      square(165,15,gradient(-152,-152,163,163,['#212329','#484443','#201e20']),'#a6a49c');
+      baseArt();
+      for(const x of [-144,144])for(const y of [-144,144]){
+        disc(x,y,10,'#e8c48e');disc(x,y,6.5,'#181517');
+      }
+    });
+    glow(mid+54,239,113,'#ff4a00b0');
+    casing(mid,160,16,22*vertical,['#ffb120','#ff4300','#a82400','#ff6500','#ff3000','#e43403','#ffaf1d']);
+    plane(mid,()=>{
+      square(160,16,gradient(-160,-160,160,160,['#ff9326','#df3404','#9d1d00','#ff5307']),'#ffca67');
+      circuitArt();
+      square(156,13,'transparent','#ff7910');
+    });
+    glow(top+89,216,85,'#180803c0');
+    casing(top+5,157,20,63*vertical,graphite,true);
+    casing(top,157,20,6,steel);
+    plane(top,()=>{
+      square(157,20,gradient(-155,-155,155,155,['#49494d','#2e2e32','#1b1b1e']),'#acacaf');
+      coverArt();
+      for(const x of [-134,134])for(const y of [-134,134]){
+        disc(x,y,12,'#858586');disc(x,y,10,'#101012');disc(x,y,6,'#555558');
+        ctx.fillStyle='#141416';ctx.fillRect(x-5,y-1.5,10,3);ctx.fillRect(x-1.5,y-5,3,10);
+      }
+    });
+  }
+
+
+  function tick(now){
+    const dt = last ? Math.min(50,now-last) : 16;
+    last=now;
+    const k = motion.matches ? 1 : 1-Math.exp(-dt/(drag ? 43 : 110));
+    const a = angle+dx, b = limit(elevation+dy,.33,.64);
+    yaw += (a-yaw)*k;
+    pitch += (b-pitch)*k;
+    gap += (split-gap)*k;
+    frame=0;
+    if(Math.abs(a-yaw)+Math.abs(b-pitch)+Math.abs(split-gap)>.001){
+      frame=requestAnimationFrame(tick);
+    } else {
+      yaw=a; pitch=b; gap=split; last=0;
+    }
+    draw();
+  }
+  function schedule(){
+    if(!frame) frame=requestAnimationFrame(tick);
+  }
+  function resize(){
+    const size = Math.min(1440,Math.ceil(chip.clientWidth*Math.min(window.devicePixelRatio,2)));
+    if(size && size!==canvas.width) canvas.width=canvas.height=size;
+    schedule();
+  }
+  function expand(value){
+    split=value;
+    chip.setAttribute('aria-pressed',String(Boolean(value)));
+    hint.textContent='Drag to rotate · Tap to '+(split?'collapse':'expand');
+    schedule();
+  }
+  function reset(){
+    angle=start+Math.round((yaw-start)/(2*Math.PI))*2*Math.PI;
+    elevation=.5;
+    dx=dy=0;
+    expand(0);
+  }
+  chip.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary || e.button!==0) return;
+    chip.setPointerCapture(e.pointerId);
+    moved=false;
+    drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,b:pitch};
+    angle=yaw;elevation=pitch;dx=dy=0;
+  });
+  chip.addEventListener('pointermove',e=>{
+    if(!e.isPrimary) return;
+    if(drag && e.pointerId===drag.id){
+      const x=e.clientX-drag.x,y=e.clientY-drag.y;
+      if(!moved && Math.hypot(x,y)<5) return;
+      moved=true;
+      angle=drag.a+x*5/chip.clientWidth;
+      elevation=limit(drag.b-y/chip.clientHeight,.33,.64);
+    } else if(!drag && e.pointerType==='mouse' && !motion.matches){
+      const box=chip.getBoundingClientRect();
+      dx=((e.clientX-box.left)/box.width-.5)*.38;
+      dy=((e.clientY-box.top)/box.height-.5)*-.16;
+    }
+    schedule();
+  });
+  chip.addEventListener('lostpointercapture',e=>{
+    if(drag?.id===e.pointerId) drag=null;
+  });
+  chip.addEventListener('pointercancel',()=>{drag=null;dx=dy=0;schedule()});
+  chip.addEventListener('pointerleave',()=>{dx=dy=0;schedule()});
+  chip.onclick=e=>{
+    if(moved && e.detail>0) return;
+    expand(1-split);
+  };
+  chip.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','Escape'].includes(e.key)) return;
+    e.preventDefault();
+    dx=dy=0;
+    if(e.key==='ArrowLeft') angle-=Math.PI/8;
+    if(e.key==='ArrowRight') angle+=Math.PI/8;
+    if(e.key==='ArrowUp') elevation=limit(elevation+.06,.33,.64);
+    if(e.key==='ArrowDown') elevation=limit(elevation-.06,.33,.64);
+    if(e.key==='Home'||e.key==='Escape') reset();
+    schedule();
+  };
+  document.querySelector('#resetCore').onclick=reset;
+  root.addEventListener('themechange',schedule);
+  motion.addEventListener('change',()=>{dx=dy=0;schedule()});
+  tools.hidden=chip.hidden=false;
+  chip.setAttribute('aria-keyshortcuts','ArrowLeft ArrowRight ArrowUp ArrowDown Home');
+  chip.title='Arrow keys to rotate, Enter to expand or collapse, Home to reset';
+  if(!motion.matches){yaw=start-.20;gap=.48}
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(chip);
+  else window.addEventListener('resize',resize);
+  resize();
+})();

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f8f8f5" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="author" content="Yawar Nazir Sheikh" />
     <meta name="robots" content="index, follow" />
     <meta
@@ -43,8 +43,18 @@
     <title>Yawar Nazir Sheikh | Backend & IoT Developer</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="profile.png">
-    <link rel="stylesheet" href="style.css?v=yn3">
-    <link rel="preload" as="image" href="yn-core.png">
+    <script>
+      (() => {
+        let mode;
+        try { mode = localStorage.getItem('yn-theme'); } catch {}
+        if (mode !== 'dark' && mode !== 'light') {
+          mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = mode;
+      })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=yn4">
+
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -107,7 +117,14 @@
     <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
       <a href="#work">Work</a><a href="#about">About</a><a href="#journey">Experience</a><a href="#contact">Contact</a>
     </nav>
-    <div class="head-actions"><a class="resume" href="Yawar_Resume.pdf" download>Résumé <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+    <div class="head-actions">
+      <button type="button" id="themeToggle" aria-label="Dark mode" aria-pressed="false" hidden>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.8 13.3A9 9 0 0 1 10.7 3.2 9 9 0 1 0 20.8 13.3Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
+      <a class="resume" href="Yawar_Resume.pdf" download>Résumé <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
     <button type="button" id="menuToggle" aria-controls="primaryNav" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button></div>
   </div></header>
   <main id="mainContent">
@@ -123,11 +140,19 @@
           <div class="social"><a href="https://github.com/yawar2756" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true"><path d="M12 .65a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.17c-3.24.71-3.92-1.38-3.92-1.38-.53-1.35-1.3-1.71-1.3-1.71-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.74 1.28 3.4.98.11-.75.41-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.11-3.09 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.83 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.09a4.5 4.5 0 0 1 1.2 3.12c0 4.47-2.73 5.45-5.32 5.74.42.36.79 1.06.79 2.14v3.21c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .65Z"/></svg></a><a href="https://www.linkedin.com/in/yawar99/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2Zm1.3 8v10.5h3.25V9Zm1.61-5.21a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM10 9v10.5h3.2v-5.2c0-1.37.26-2.68 1.97-2.68 1.69 0 1.71 1.56 1.71 2.78v5.1h3.25v-5.76c0-2.82-.61-4.99-3.9-4.99-1.57 0-2.64.86-3.07 1.69h-.04V9Z"/></svg></a></div>
         </div>
       </div>
-      <div class="diagram" aria-hidden="true">
-        <div class="grid"></div>
-        <img src="yn-core.png" alt="" width="1254" height="1254" fetchpriority="high">
+      <div class="diagram">
+        <div class="grid" aria-hidden="true"></div>
+        <noscript><img src="yn-core.png" alt="YN chip" width="1254" height="1254"></noscript>
+        <button type="button" id="core" aria-label="Separate chip layers" aria-pressed="false" aria-describedby="coreHelp" hidden>
+          <canvas width="600" height="600" aria-hidden="true"></canvas>
+        </button>
         <i></i><i></i><i></i><i></i>
-        <span class="fig">FIG. 01 &nbsp; / &nbsp; YN CORE</span>
+        <div class="chip-tools" hidden>
+          <span id="coreHelp">Drag to rotate · Tap to expand</span>
+          <button type="button" id="resetCore" aria-label="Reset chip" title="Reset chip">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          </button>
+        </div>
       </div>
     </section>
     <section class="wrap block" id="work">
@@ -229,6 +254,6 @@
     <a href="https://github.com/yawar2756" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.linkedin.com/in/yawar99/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="Yawar_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <a href="#home" class="back" aria-label="Back to top"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
   </div></footer>
-  <script src="script.js?v=yn3"></script>
+  <script src="script.js?v=yn4"></script>
 </body>
 </html>

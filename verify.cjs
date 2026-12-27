@@ -18,3 +18,9 @@ for (const [, target] of html.matchAll(/(?:href="#|data-details="|aria-controls=
 }
 assert.equal(html.match(/<dialog /g).length, data.hasPart.length);
 for (const project of data.hasPart) assert(html.includes('href="' + project.url + '"'));
+
+for (const key of ['themeToggle', 'core', 'coreHelp', 'resetCore']) {
+  assert(ids.includes(key), 'Missing interactive control ' + key);
+}
+assert(html.includes('prefers-color-scheme: dark'));
+assert(html.includes('aria-describedby="coreHelp"'));
