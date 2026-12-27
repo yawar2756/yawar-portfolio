@@ -42,3 +42,7 @@ for (const key of ['themeToggle', 'core', 'coreHelp', 'spinCore', 'resetCore', '
 }
 assert(html.includes('prefers-color-scheme: dark'));
 assert(html.includes('aria-describedby="coreHelp"'));
+
+// A fixed HTML height cropped every responsive card even when the asset loaded.
+const previewRule = fs.readFileSync('style.css','utf8').match(/\.browser img\s*\{([^}]+)\}/);
+assert(previewRule && /height:\s*auto\b/.test(previewRule[1]), 'Preview images must scale with the card width');

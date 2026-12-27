@@ -98,7 +98,7 @@ body{isolation:isolate}
 .browser{width:84%;background:white;border-radius:9px;overflow:hidden;box-shadow:0 14px 32px #10141730,0 1px 4px #10141722;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
 .bar{height:clamp(15px,1.4vw,24px);display:flex;align-items:center;gap:4px;padding:0 10px;background:#f0f0ef}
 .bar i{height:5px;width:5px;background:#b4b5b5;border-radius:50%}
-.browser img{display:block;width:100%;aspect-ratio:12/7;object-fit:cover;object-position:top}
+.browser img{display:block;width:100%;height:auto;object-fit:contain}
 .preview>span{position:absolute;top:16px;right:16px;background:var(--paper);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;transition:background .25s,color .25s}
 @media (any-hover:hover) and (prefers-reduced-motion:no-preference){.preview:hover .browser{transform:translateY(-3px) scale(1.04)}}
 .preview:hover>span{background:var(--ink);color:white}
