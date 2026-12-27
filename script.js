@@ -7,6 +7,26 @@
   const profilePhoto = document.getElementById('profilePhoto');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const splash = document.getElementById('splash');
+  const dismiss = () => {
+    document.documentElement.classList.remove('opening');
+    splash.remove();
+    window.removeEventListener('keydown',dismiss);
+    window.removeEventListener('pointerdown',dismiss);
+    window.removeEventListener('scroll',dismiss);
+    reduced.removeEventListener('change',dismiss);
+  };
+  if (document.documentElement.classList.contains('opening')) {
+    splash.addEventListener('animationend', e => {
+      if (e.animationName === 'unveil') dismiss();
+    });
+    window.addEventListener('keydown',dismiss);
+    window.addEventListener('pointerdown',dismiss);
+    window.addEventListener('scroll',dismiss,{passive:true});
+    reduced.addEventListener('change',dismiss);
+    setTimeout(dismiss,1600);
+  } else dismiss();
+
   if (year) year.textContent = String(new Date().getFullYear());
 
   const closeMenu = () => {
@@ -94,12 +114,17 @@
 
     const ratio = scrollable > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollable)) : 0;
     progressBar.style.transform = 'scaleX(' + ratio + ')';
-    const atEnd = scrollable > 0 && window.scrollY >= scrollable - 1;
-    const readingLine = window.innerHeight * 0.35;
+    // Reserve a reading interval for Experience even on tall screens where
+    // the footer becomes visible before its heading reaches the reading line.
+    const line = Math.max(nav.closest('header').offsetHeight + 1, window.innerHeight * .38);
+    const reserve = Math.min(240, window.innerHeight * .28);
     let active = null;
-    for (const { link, target } of sections) {
-      if (atEnd || target.getBoundingClientRect().top <= readingLine) active = link;
-    }
+    sections.forEach(({link,target},i) => {
+      const top = window.scrollY + target.getBoundingClientRect().top;
+      const remaining = sections.length - i - 1;
+      const start = Math.min(top - line, scrollable - remaining * reserve);
+      if (scrollable > 0 && window.scrollY >= start - 1) active = link;
+    });
     if (active === currentLink) return;
     currentLink = active;
     for (const { link } of sections) {
@@ -116,6 +141,7 @@
   window.addEventListener('scroll', scheduleUpdate, { passive: true });
   window.addEventListener('resize', scheduleUpdate);
   window.addEventListener('pageshow', scheduleUpdate);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleUpdate).observe(document.body);
   updateProgress();
 
   document.querySelectorAll('[data-copy]').forEach((btn) => {

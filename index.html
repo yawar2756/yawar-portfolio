@@ -51,9 +51,12 @@
           mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.dataset.theme = mode;
+        if (!location.hash && matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+          document.documentElement.classList.add('opening');
+        }
       })();
     </script>
-    <link rel="stylesheet" href="style.css?v=yn7">
+    <link rel="stylesheet" href="style.css?v=yn8">
 
     <script type="application/ld+json">
 {
@@ -111,6 +114,7 @@
     </script>
   </head>
 <body id="home">
+  <div id="splash" aria-hidden="true"><div class="wordmark">YN<span></span></div></div>
   <canvas id="particles" aria-hidden="true"></canvas>
   <a class="skip" href="#mainContent">Skip to content</a>
   <header><div class="reading-line" aria-hidden="true"></div><div class="wrap head">
@@ -269,6 +273,6 @@
     <a href="https://github.com/yawar2756" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.linkedin.com/in/yawar99/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="Yawar_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <a href="#home" class="back" aria-label="Back to top"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
   </div></footer>
-  <script src="script.js?v=yn7"></script>
+  <script src="script.js?v=yn8"></script>
 </body>
 </html>

@@ -24,7 +24,8 @@ header{position:sticky;top:0;background:rgb(248 248 245/.94);backdrop-filter:blu
 .primary-nav a,.resume,.text-link,.foot a,.project-links>*{font-size:14px;font-weight:550;letter-spacing:-.02em}
 .primary-nav a{padding-block:12px;color:#434441;position:relative}
 .primary-nav a:after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .2s}
-.primary-nav a.active:after,.primary-nav a:hover:after{transform:scale(1)}
+.primary-nav a.active:after{transform:scale(1)}
+@media(hover:hover) and (pointer:fine){.primary-nav a:hover{color:var(--accent)}}
 .resume,.button{gap:13px;border-radius:9px;border:1px solid #bfc0bc;transition:background .2s,color .2s,transform .2s,border-color .2s}
 .resume{height:41px;padding:0 17px;gap:10px}
 .resume .icon{width:16px}
@@ -129,7 +130,7 @@ li:last-child{border:0;padding-bottom:0}
 li small{color:var(--dim);padding-top:4px;letter-spacing:.03em}
 li h3{font-size:21px;line-height:1.2;letter-spacing:-.034em;margin-bottom:8px}
 li p{font-size:15px}
-footer{background:var(--ink);color:var(--paper);padding-top:80px}
+footer{overflow:clip;background:var(--ink);color:var(--paper);padding-top:80px}
 footer .status{color:#ddd}
 footer h2{margin:35px 0 24px;font-size:clamp(58px,8vw,115px)}
 .mail,.foot{gap:24px}
@@ -186,7 +187,7 @@ footer h2{margin:35px 0 24px;font-size:clamp(58px,8vw,115px)}
   .primary-nav{display:none}
   .primary-nav.open{display:grid;position:absolute;top:100%;left:0;transform:none;background:var(--paper);width:100%;border:1px solid var(--line);border-radius:12px;gap:2px;padding:12px 22px;box-shadow:0 12px 30px #0001}
   .primary-nav a{font-size:17px}
-  .primary-nav a:after{display:none}
+  .primary-nav a:after{left:auto;right:5px;bottom:calc(50% - 3px);width:7px;height:7px}
   .hero{display:flex;flex-direction:column;align-items:stretch;padding:44px 0 15px}
   .status{font-size:11px}
   h1{font-size:clamp(49px,15.1vw,90px);margin:24px 0 20px}
@@ -290,4 +291,32 @@ footer h2{margin:35px 0 24px;font-size:clamp(58px,8vw,115px)}
   .cursor.hot span{scale:1.55;background:#ff622d18}
   .cursor.pressed span{scale:.78}
   .cursor.pressed:after{scale:.7}
+}
+
+#splash{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .opening #splash{
+    position:fixed;inset:0;z-index:1000;display:grid;place-items:center;
+    background:var(--paper);pointer-events:none;
+    animation:unveil .48s .72s cubic-bezier(.72,0,.2,1) forwards;
+  }
+  #splash .wordmark{
+    font-size:clamp(72px,10vw,112px);
+    animation:monogram .6s cubic-bezier(.18,.8,.22,1) both;
+  }
+  #splash .wordmark span{animation:stamp .48s .23s cubic-bezier(.2,.75,.3,1) both}
+  @keyframes monogram{
+    from{opacity:0;transform:translateY(.32em);clip-path:inset(0 0 100% 0)}
+    to{opacity:1;transform:none;clip-path:inset(-50% -5% -5%)}
+  }
+  @keyframes stamp{
+    from{opacity:0;transform:translateY(-1.1em) rotate(-135deg) scale(.4)}
+    65%{opacity:1;transform:translateY(.03em) scale(1.1,.86)}
+    83%{transform:translateY(-.09em)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes unveil{
+    to{clip-path:inset(0 0 100%);visibility:hidden}
+    from{clip-path:inset(0)}
+  }
 }
