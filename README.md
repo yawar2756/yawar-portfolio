@@ -144,4 +144,4 @@ yawar-portfolio/
 
 The theme starts with the device preference. The header toggle saves a light or dark preference in local storage and syncs open tabs. If browser storage is blocked, the toggle still works for this page.
 
-The chip is drawn locally with an orthographic projection on Canvas. Drag horizontally to rotate, click or tap to separate the layers, and use the reset button to restore the initial view. With keyboard focus on the chip, use the arrow keys to adjust the angle, Enter or Space to separate the layers, and Home to reset. Reduced motion disables automatic movement and easing.
+The chip is drawn locally with an orthographic projection on Canvas. The chip turns once every 48 seconds while visible. Pause or resume with the control beside Reset. Drag horizontally to rotate, click or tap to separate the layers, and use the reset button to restore the initial view. With keyboard focus on the chip, use the arrow keys to adjust the angle, Enter or Space to separate the layers, and Home to reset. Reduced motion disables automatic movement and easing.

@@ -120,8 +120,14 @@ footer h2{margin:35px 0 24px;font-size:clamp(58px,8vw,115px)}
 .foot div{margin-right:auto}
 .foot a{gap:7px}
 .foot .back{justify-content:center;color:var(--ink)}
-.motion-ready .reveal{transition:transform .55s,opacity .55s}
-.motion-ready .reveal:not(.visible){opacity:0;transform:translateY(14px)}
+.reading-line{position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:var(--accent);transform:scaleX(0);transform-origin:left}
+#spinCore{display:grid;place-items:center;border-radius:50%;width:40px;height:40px;pointer-events:auto;color:inherit}
+#spinCore:hover{background:var(--line)}
+#spinCore .play-symbol,#spinCore.paused .pause-symbol{display:none}
+#spinCore.paused .play-symbol{display:block}
+@media(prefers-reduced-motion:reduce){.reading-line,#spinCore{display:none}}
+@media(max-width:950px){.chip-tools{bottom:-14px;gap:0;font-size:10px}}
+@media(max-width:350px){#coreHelp{font-size:9px}}
 @media(max-width:1060px){
   .wrap{width:90%}
   .button{padding:0 16px;gap:10px;height:48px}

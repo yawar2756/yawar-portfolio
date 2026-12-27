@@ -53,7 +53,7 @@
         document.documentElement.dataset.theme = mode;
       })();
     </script>
-    <link rel="stylesheet" href="style.css?v=yn4">
+    <link rel="stylesheet" href="style.css?v=yn5">
 
     <script type="application/ld+json">
 {
@@ -112,7 +112,7 @@
   </head>
 <body id="home">
   <a class="skip" href="#mainContent">Skip to content</a>
-  <header><div class="wrap head">
+  <header><div class="reading-line" aria-hidden="true"></div><div class="wrap head">
     <a class="wordmark" href="#home" aria-label="YN, Yawar Nazir Sheikh, home">YN<span></span></a>
     <nav id="primaryNav" class="primary-nav" aria-label="Main navigation">
       <a href="#work">Work</a><a href="#about">About</a><a href="#journey">Experience</a><a href="#contact">Contact</a>
@@ -149,6 +149,12 @@
         <i></i><i></i><i></i><i></i>
         <div class="chip-tools" hidden>
           <span id="coreHelp">Drag to rotate · Tap to expand</span>
+          <button type="button" id="spinCore" aria-label="Pause rotation" title="Pause rotation">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path class="pause-symbol" d="M6 4h4v16H6zm8 0h4v16h-4z"/>
+              <path class="play-symbol" d="M6 3l15 9-15 9z"/>
+            </svg>
+          </button>
           <button type="button" id="resetCore" aria-label="Reset chip" title="Reset chip">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
           </button>
@@ -254,6 +260,6 @@
     <a href="https://github.com/yawar2756" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://www.linkedin.com/in/yawar99/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="Yawar_Resume.pdf" target="_blank" rel="noopener noreferrer">Résumé <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     <a href="#home" class="back" aria-label="Back to top"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div>
   </div></footer>
-  <script src="script.js?v=yn4"></script>
+  <script src="script.js?v=yn5"></script>
 </body>
 </html>

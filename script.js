@@ -5,7 +5,7 @@
   const nav = document.getElementById('primaryNav');
   const year = document.getElementById('year');
   const profilePhoto = document.getElementById('profilePhoto');
-  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   if (year) year.textContent = String(new Date().getFullYear());
 
@@ -43,34 +43,41 @@
     }, { passive: true });
   }
 
-  // Reveal animations are progressive enhancement. The document stays visible
-  // unless the observer is successfully created.
-  const revealItems = [...document.querySelectorAll('.reveal')];
-  if (!reduceMotion && 'IntersectionObserver' in window && revealItems.length) {
-    try {
-      const observer = new IntersectionObserver((entries, instance) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            instance.unobserve(entry.target);
-          }
+  // Animate on first entry only. All content stays readable without JS or observer support.
+  const progressBar = document.querySelector('.reading-line');
+  if ('IntersectionObserver' in window && Element.prototype.animate) {
+    const activeAnimations = new Map();
+    const observer = new IntersectionObserver(entries => {
+      let order = 0;
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const element = entry.target;
+        observer.unobserve(element);
+        if (reduced.matches || element.contains(document.activeElement)) continue;
+        const distance = element.matches('h2,.heading') ? 16 : 26;
+        const animation = element.animate([
+          {opacity:0, transform:'translateY(' + distance + 'px)'},
+          {opacity:1, transform:'translateY(0)'}
+        ], {
+          duration:640, delay:Math.min(order++,3)*75,
+          easing:'cubic-bezier(.18,.76,.24,1)', fill:'backwards'
         });
-      }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
-
-      revealItems.forEach((item) => observer.observe(item));
-      document.documentElement.classList.add('motion-ready');
-
-      // Safety net: no section can remain hidden indefinitely if an observer
-      // callback is skipped by a browser or an aggressive page-restoration path.
-      window.setTimeout(() => {
-        revealItems.forEach((item) => item.classList.add('visible'));
-        observer.disconnect();
-      }, 4500);
-    } catch (error) {
-      revealItems.forEach((item) => item.classList.add('visible'));
-    }
-  } else {
-    revealItems.forEach((item) => item.classList.add('visible'));
+        activeAnimations.set(element, animation);
+        animation.onfinish = animation.oncancel = () => activeAnimations.delete(element);
+      }
+    }, {rootMargin:'0px 0px -3% 0px'});
+    document.querySelectorAll([
+      '.intro > *', '.heading', '.project', '.portrait', '.story > *',
+      '.tools > *', '.experience h2', '.experience li', 'footer .wrap > *'
+    ].join(',')).forEach(item => observer.observe(item));
+    document.addEventListener('focusin', e => {
+      for (const [element, animation] of activeAnimations) {
+        if (element.contains(e.target)) animation.cancel();
+      }
+    });
+    reduced.addEventListener('change', () => {
+      if (reduced.matches) activeAnimations.forEach(animation => animation.cancel());
+    });
   }
 
   // Use the viewport height for the reading line, including on wide screens.
@@ -85,6 +92,8 @@
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
 
 
+    const ratio = scrollable > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollable)) : 0;
+    progressBar.style.transform = 'scaleX(' + ratio + ')';
     const atEnd = scrollable > 0 && window.scrollY >= scrollable - 1;
     const readingLine = window.innerHeight * 0.35;
     let active = null;
@@ -386,16 +395,49 @@
   }
 
 
+  // One revolution every 48 seconds. Only request continuous frames while in view.
+  const spin = document.querySelector('#spinCore');
+  let visible = true, paused = false, resumeAt = 0, resumeTimer;
+  function holdRotation() {
+    resumeAt = performance.now() + 2400;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(schedule, 2450);
+  }
+  function visibilityChanged() {
+    if (!visible || document.hidden) {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+    } else schedule();
+  }
+  document.addEventListener('visibilitychange', visibilityChanged);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      visibilityChanged();
+    });
+    observer.observe(chip);
+  }
+  spin.onclick = () => {
+    paused = !paused;
+    spin.title = paused ? 'Resume rotation' : 'Pause rotation';
+    spin.setAttribute('aria-label', spin.title);
+    spin.classList.toggle('paused', paused);
+    resumeAt = 0;
+    if (paused) angle = yaw - dx;
+    schedule();
+  };
   function tick(now){
     const dt = last ? Math.min(50,now-last) : 16;
     last=now;
+    const rotating = !motion.matches && !paused && !drag && now >= resumeAt;
+    if (rotating) angle += 2 * Math.PI * dt / 48000;
     const k = motion.matches ? 1 : 1-Math.exp(-dt/(drag ? 43 : 110));
     const a = angle+dx, b = limit(elevation+dy,.33,.64);
     yaw += (a-yaw)*k;
     pitch += (b-pitch)*k;
     gap += (split-gap)*k;
     frame=0;
-    if(Math.abs(a-yaw)+Math.abs(b-pitch)+Math.abs(split-gap)>.001){
+    if(rotating || Math.abs(a-yaw)+Math.abs(b-pitch)+Math.abs(split-gap)>.001){
       frame=requestAnimationFrame(tick);
     } else {
       yaw=a; pitch=b; gap=split; last=0;
@@ -403,7 +445,7 @@
     draw();
   }
   function schedule(){
-    if(!frame) frame=requestAnimationFrame(tick);
+    if(!frame && visible && !document.hidden) frame=requestAnimationFrame(tick);
   }
   function resize(){
     const size = Math.min(1440,Math.ceil(chip.clientWidth*Math.min(window.devicePixelRatio,2)));
@@ -411,6 +453,7 @@
     schedule();
   }
   function expand(value){
+    holdRotation();
     split=value;
     chip.setAttribute('aria-pressed',String(Boolean(value)));
     hint.textContent='Drag to rotate · Tap to '+(split?'collapse':'expand');
@@ -424,6 +467,7 @@
   }
   chip.addEventListener('pointerdown',e=>{
     if(!e.isPrimary || e.button!==0) return;
+    holdRotation();
     chip.setPointerCapture(e.pointerId);
     moved=false;
     drag={id:e.pointerId,x:e.clientX,y:e.clientY,a:yaw,b:pitch};
@@ -438,6 +482,7 @@
       angle=drag.a+x*5/chip.clientWidth;
       elevation=limit(drag.b-y/chip.clientHeight,.33,.64);
     } else if(!drag && e.pointerType==='mouse' && !motion.matches){
+      holdRotation();
       const box=chip.getBoundingClientRect();
       dx=((e.clientX-box.left)/box.width-.5)*.38;
       dy=((e.clientY-box.top)/box.height-.5)*-.16;
@@ -445,7 +490,7 @@
     schedule();
   });
   chip.addEventListener('lostpointercapture',e=>{
-    if(drag?.id===e.pointerId) drag=null;
+    if(drag?.id===e.pointerId){drag=null;holdRotation();}
   });
   chip.addEventListener('pointercancel',()=>{drag=null;dx=dy=0;schedule()});
   chip.addEventListener('pointerleave',()=>{dx=dy=0;schedule()});
@@ -456,6 +501,7 @@
   chip.onkeydown=e=>{
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','Escape'].includes(e.key)) return;
     e.preventDefault();
+    holdRotation();
     dx=dy=0;
     if(e.key==='ArrowLeft') angle-=Math.PI/8;
     if(e.key==='ArrowRight') angle+=Math.PI/8;
