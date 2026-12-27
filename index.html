@@ -46,7 +46,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css?v=544d6fd" />
+    <link rel="stylesheet" href="style.css?v=20261227" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -93,7 +93,7 @@
       </nav>
       <a
         class="header-link"
-        href="https://github.com/yawar2756/yawar2756/blob/main/Yawar_Resume.pdf"
+        href="Yawar_Resume.pdf"
         target="_blank"
         rel="noopener noreferrer"
         >Resume <span>↗</span></a
@@ -103,25 +103,18 @@
     <main id="home">
       <section class="hero page-shell" id="mainContent">
         <div class="hero-copy reveal">
-          <div class="eyebrow">
-            <span class="eyebrow-line"></span> COMPUTER SCIENCE & ENGINEERING
-            <span class="eyebrow-place">· NMAMIT, INDIA</span>
-          </div>
-          <p class="hero-kicker">CSE STUDENT · BACKEND & IOT DEVELOPER</p>
-          <h1>Backend and IoT systems, <em>built to run.</em></h1>
+          <p class="hero-kicker">BACKEND &amp; IOT DEVELOPER</p>
+          <h1>Hi, I’m<br /><em>Yawar Nazir Sheikh.</em></h1>
           <p class="hero-description">
-            I’m a B.Tech CSE student at NMAMIT, Nitte. I build Python and Flask
-            backends, React and Node.js interfaces, and ESP-based IoT projects
-            that connect devices to live dashboards. Open to internships and
-            entry-level roles.
+            I build Python APIs and connect sensors to live dashboards.
+            I’m studying Computer Science and Engineering at NMAMIT, Nitte,
+            and looking for backend or IoT internships and entry-level roles.
           </p>
           <div class="hero-actions">
             <a
               class="button button-primary"
-              href="https://github.com/yawar2756/yawar2756/blob/main/Yawar_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              >View resume <span>↗</span></a
+              href="Yawar_Resume.pdf" download
+              >Download résumé <span>↓</span></a
             >
             <a class="button button-outline" href="#work"
               >See projects <span>↘</span></a
@@ -235,8 +228,7 @@
             <h2>Built to be <em>useful.</em></h2>
           </div>
           <p class="section-note">
-            Projects are where concepts leave the notebook and meet real
-            constraints. Here are a couple of things I'm building and improving.
+            Two systems that put live data to work, plus two tools I built for learning data structures.
           </p>
         </div>
 
@@ -265,26 +257,23 @@
             </div>
             <h3>GPCA Smart<br />Weather Station</h3>
             <p>
-              Co-developed with Muhammad Yaseen. An ESP8266 reads temperature,
-              humidity and wind speed, sends readings through a Flask API to a
-              cloud PostgreSQL database, and a web dashboard shows live and
-              historical data.
+              Muhammad Yaseen and I built a weather station for Government
+              Polytechnic College Anantnag. An ESP8266 sends temperature,
+              humidity, wind speed, rain and light readings through a Flask API
+              to PostgreSQL. The dashboard checks for updates every 10 seconds.
             </p>
             <div class="project-facts">
-              <div><small>ROLE</small><b>Co-developer</b></div>
-              <div><small>FOCUS</small><b>IoT · Backend · Dashboard</b></div>
+              <div><small>MEASUREMENTS</small><b>5 per reading</b></div>
+              <div><small>TREND VIEWS</small><b>12 hours · 7 days</b></div>
             </div>
             <div class="tag-row">
-              <span>ESP8266 / ESP32</span><span>Python</span><span>Flask</span
+              <span>ESP8266</span><span>Python</span><span>Flask</span
               ><span>Supabase</span><span>JavaScript</span>
             </div>
-            <a
-              class="project-cta"
-              href="https://gpca-weather-station.onrender.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Open live project <span>↗</span></a
-            >
+            <div class="project-links">
+              <a class="project-cta" href="https://gpca-weather-station.onrender.com" target="_blank" rel="noopener noreferrer">Live project <span>↗</span></a>
+              <a class="project-cta" href="https://github.com/yawar2756/iot-weather-station" target="_blank" rel="noopener noreferrer">Source code <span>↗</span></a>
+            </div>
           </div>
         </article>
 
@@ -304,30 +293,54 @@
                 </div>
               </div>
             </div>
-            <span class="clinic-art-caption">WORK IN PROGRESS / 02</span>
+            <span class="clinic-art-caption">APPOINTMENTS / 02</span>
           </div>
           <div class="project-details">
             <div class="project-number">
-              PROJECT 002 <span>·</span> IN DEVELOPMENT
+              PROJECT 002 <span>·</span> DEPLOYED
             </div>
             <h3>Clinic Management System</h3>
             <p>
-              Backend development in progress for a clinic management workflow,
-              focused on application logic, API handling and database-backed
-              records.
+              Patients can request a time slot, reschedule a visit and print
+              a receipt. Doctors and clinic managers review requests, manage
+              fees and record payments in Django.
             </p>
-            <div class="tag-row">
-              <span>Backend</span><span>REST APIs</span><span>PostgreSQL</span>
+            <div class="project-facts">
+              <div><small>BOOKING WINDOW</small><b>60 days</b></div>
+              <div><small>USER ROLES</small><b>4 access levels</b></div>
             </div>
-            <a
-              class="project-cta"
-              href="https://github.com/yawar2756"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Follow progress on GitHub <span>↗</span></a
-            >
+            <div class="tag-row">
+              <span>Python</span><span>Django</span><span>PostgreSQL</span>
+            </div>
+            <div class="project-links">
+              <a class="project-cta" href="https://clinic-directory.onrender.com/" target="_blank" rel="noopener noreferrer">Visit clinic site <span>↗</span></a>
+              <span class="source-note">Private source</span>
+            </div>
           </div>
         </article>
+
+        <div class="learning-projects">
+          <article class="project-details reveal">
+            <div class="project-number">PROJECT 003 <span>·</span> STUDY PLANNER</div>
+            <h3>DSA Roadmap Tracker</h3>
+            <p>Work through 21 topics in 7 phases. The tracker saves notes and progress in the browser and lets learners back up their work across 231 checkpoints.</p>
+            <div class="tag-row"><span>JavaScript</span><span>LocalStorage</span></div>
+            <div class="project-links">
+              <a class="project-cta" href="https://yawar2756.github.io/dsa-roadmap-tracker/" target="_blank" rel="noopener noreferrer">Open tracker <span>↗</span></a>
+              <a class="project-cta" href="https://github.com/yawar2756/dsa-roadmap-tracker" target="_blank" rel="noopener noreferrer">Source code <span>↗</span></a>
+            </div>
+          </article>
+          <article class="project-details reveal">
+            <div class="project-number">PROJECT 004 <span>·</span> VISUALIZER</div>
+            <h3>NodeLab</h3>
+            <p>Step through 23 operations on singly, doubly and circular linked lists. Follow each pointer change alongside the corresponding C code.</p>
+            <div class="tag-row"><span>JavaScript</span><span>Data structures</span></div>
+            <div class="project-links">
+              <a class="project-cta" href="https://yawar2756.github.io/Linked-List-Visualization/" target="_blank" rel="noopener noreferrer">Try NodeLab <span>↗</span></a>
+              <a class="project-cta" href="https://github.com/yawar2756/Linked-List-Visualization" target="_blank" rel="noopener noreferrer">Source code <span>↗</span></a>
+            </div>
+          </article>
+        </div>
 
         <div class="work-foot reveal">
           <span>MORE EXPERIMENTS, CODE AND LEARNING NOTES</span
@@ -375,16 +388,13 @@
                 rel="noopener noreferrer"
                 >Browse my code <span>↗</span></a
               ><a
-                href="https://github.com/yawar2756/yawar2756/blob/main/Yawar_Resume.pdf"
+                href="Yawar_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 >Read my resume <span>↗</span></a
               >
             </div>
-            <p class="fine-print">
-              Portfolio artwork is illustrative; project links open the original
-              live work or public profile.
-            </p>
+
           </div>
         </div>
       </section>
@@ -549,7 +559,7 @@
               Copy email</button
             ><a
               class="button button-outline"
-              href="https://github.com/yawar2756/yawar2756/blob/main/Yawar_Resume.pdf"
+              href="Yawar_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               >Resume <span>↗</span></a

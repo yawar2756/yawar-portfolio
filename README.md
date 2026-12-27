@@ -51,11 +51,21 @@ A co-developed IoT weather monitoring system for Government Polytechnic College,
 
 ### 2. Clinic Management System
 
-A web-based clinic workflow application currently in development. The work focuses on backend logic, REST API handling, and database-backed records.
+Patients can request and reschedule visits. Doctors and clinic managers review requests and record payments. Built with Django and PostgreSQL.
 
-**Technologies:** React · Node.js · JavaScript · REST APIs · Database
+[Clinic directory](https://clinic-directory.onrender.com/) · Private source
 
-**Status:** In development
+### 3. DSA Roadmap Tracker
+
+A seven-phase study planner with 231 checkpoints, browser-based progress tracking and portable backups.
+
+[Open tracker](https://yawar2756.github.io/dsa-roadmap-tracker/) · [Source](https://github.com/yawar2756/dsa-roadmap-tracker)
+
+### 4. NodeLab
+
+Step through 23 operations across three linked-list structures with pointer diagrams and C examples.
+
+[Open NodeLab](https://yawar2756.github.io/Linked-List-Visualization/) · [Source](https://github.com/yawar2756/Linked-List-Visualization)
 
 ---
 
