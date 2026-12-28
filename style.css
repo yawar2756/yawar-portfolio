@@ -410,3 +410,11 @@ dialog form button{box-shadow:0 1px 10px #15171826}
 @media(max-width:365px){#inquiry button{padding:12px 9px;font-size:13px}#inquiry button span{margin-left:4px}}
 
 .reader-privacy{font-size:13px;margin-top:36px;color:var(--dim)}.reader-privacy summary{cursor:pointer}
+
+.clinic-workflow{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:26px;margin:26px 0}
+.clinic-workflow .case-shot,.clinic-workflow :is(h2,h4):first-child{margin:0}
+.clinic-workflow :is(h2,h4):first-child{margin-bottom:12px}
+@media(max-width:700px){
+  .clinic-workflow{grid-template-columns:1fr;gap:18px}
+  .clinic-workflow .case-shot{max-width:420px;justify-self:center}
+}

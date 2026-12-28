@@ -58,7 +58,7 @@
       })();
     </script>
     <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=yn11">
+    <link rel="stylesheet" href="style.css?v=yn12">
 
     <script type="application/ld+json">
 {
@@ -107,8 +107,8 @@
       "@type": "WebPage",
       "name": "Clinic Management",
       "url": "https://yawar.is-a.dev/work-clinic.html",
-      "description": "Patients request appointments up to 60 days ahead. Doctors and managers can review requests, update fees and simulate payments. The public demo uses fictional patient details.",
-      "image": "https://yawar.is-a.dev/clinic.png"
+      "description": "I built a Django app for booking appointments across clinics. Patients can see available times and fees up to 60 days ahead. Staff review requests and record simulated payments.",
+      "image": "https://yawar.is-a.dev/clinic.png?v=2"
     },
     {
       "@type": "WebPage",
@@ -216,21 +216,30 @@
 <article class="project reveal" data-project="clinic">
     <div class="card-face">
     <a class="preview" href="https://clinic-directory.onrender.com/" aria-label="Open Clinic Management demo" target="_blank" rel="noopener noreferrer">
-      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="clinic.webp" width="1200" height="700" decoding="async" alt="Clinic Management interface"></div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i></div><img loading="lazy" src="clinic.webp?v=2" width="1500" height="780" decoding="async" alt="Clinic directory homepage with links to request a booking or check its status"></div>
       <span><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
     </a>
     <div class="project-head"><h3>Clinic Management</h3></div>
-    <p>A scheduling demo with role-based access, staff MFA and a history of appointment and payment changes.</p>
+    <p>A multi-clinic booking app that prevents double bookings and tracks who approved each visit or recorded a payment.</p>
     <div class="tags"><span>Django</span><span>PostgreSQL</span><span>Python</span></div>
     <div class="project-links"><a class="project-cta" href="https://clinic-directory.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button type="button" aria-haspopup="dialog" data-details="case1" hidden>Case study <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
     </div>
     <dialog id="case1" aria-labelledby="title1">
       <form method="dialog"><button aria-label="Close details" autofocus><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
-      <div class="case-body"><small>Backend · Training demo</small><h3 id="title1">Clinic Management</h3>
-      <p>Patients request appointments up to 60 days ahead. Doctors and managers can review requests, update fees and simulate payments. The public demo uses fictional patient details.</p>
-      <img class="case-shot" src="clinic.webp" width="1200" height="700" loading="lazy" decoding="async" alt="Clinic training interface using fictional records">
-      <h4>The challenge</h4><p>Two staff members can open the same request before either saves a change. An older tab could overwrite a newer decision.</p>
-      <h4>How it works</h4><div class="flow"><span>Booking form</span><b aria-hidden="true">→</b><span>Django checks</span><b aria-hidden="true">→</b><span>PostgreSQL</span></div><p>The booking flow checks availability inside a database transaction. A revision check prevents an old browser tab from confirming a booking that has changed. The release process rehearses recovery using synthetic records.</p><h4>Demo only</h4><p>Use an alias and fictional information only. This demo cannot arrange real care or process payments.</p>
+      <div class="case-body"><small>Backend · Django &amp; PostgreSQL</small><h3 id="title1">Clinic Management</h3>
+      <p>I built a Django app for booking appointments across clinics. Patients can see available times and fees up to 60 days ahead. Staff review requests and record simulated payments.</p>
+      <img class="case-shot" src="clinic.webp?v=2" width="1500" height="780" loading="lazy" decoding="async" alt="Clinic directory homepage with the sample booking and status options">
+      <div class="clinic-workflow">
+        <div><h4>One slot, one booking</h4>
+        <p>Two people can select the same time before either submits the form. Django checks availability again inside a PostgreSQL transaction. Only one request can reserve the slot.</p>
+        <h4>Staff decisions</h4>
+        <p>Doctors and managers sign in with an authenticator. If another staff member has already changed a request, the app blocks the outdated decision and keeps the history intact.</p></div>
+        <img class="case-shot" src="clinic-booking.png" width="960" height="1281" loading="lazy" decoding="async" alt="Sample booking form with three available times and a ₹400 consultation fee">
+      </div>
+      <h4>Testing recovery</h4>
+      <div class="flow"><span>Encrypted backup</span><b aria-hidden="true">→</b><span>Isolated restore</span><b aria-hidden="true">→</b><span>Record check</span></div>
+      <p>All 67 tests passed against PostgreSQL. On my Windows setup, I restored four sample visits from an encrypted backup, compared the records and confirmed that a damaged copy was rejected.</p>
+      <p>The public demo uses fictional patient details and simulated payments. Use an alias to try it.</p>
       <div class="project-links"><a href="https://clinic-directory.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo <svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a><span>Private repository</span><a href="work-clinic.html">Full page ↗</a></div></div>
     </dialog>
   </article>
