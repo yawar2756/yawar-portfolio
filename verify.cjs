@@ -56,3 +56,8 @@ assert(html.includes('aria-describedby="coreHelp"'));
 // A fixed HTML height cropped every responsive card even when the asset loaded.
 const previewRule = fs.readFileSync('style.css','utf8').match(/\.browser img\s*\{([^}]+)\}/);
 assert(previewRule && /height:\s*auto\b/.test(previewRule[1]), 'Preview images must scale with the card width');
+
+for (const [,slug,card] of html.matchAll(/<article [^>]*data-project="([^"]+)"[^>]*>([\s\S]*?)<dialog/g)) {
+  assert(card.includes('<a href="work-' + slug + '.html" data-details='), 'Missing direct case study link for ' + slug);
+  assert(!card.includes(' hidden>Case study'), 'Case study must work without JavaScript');
+}
