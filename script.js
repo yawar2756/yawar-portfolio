@@ -190,12 +190,14 @@
   });
 
   // Native dialogs handle keyboard focus, Escape and return focus.
-  document.querySelectorAll('[data-details]').forEach((button) => {
-    const dialog = document.getElementById(button.dataset.details);
+  document.querySelectorAll('[data-details]').forEach((link) => {
+    const dialog = document.getElementById(link.dataset.details);
     if (!dialog?.showModal) return;
-    button.setAttribute('aria-label', 'Case study for ' + dialog.querySelector('h3').textContent);
-    button.hidden = false;
-    button.addEventListener('click', () => {
+    link.setAttribute('aria-label', 'Case study for ' + dialog.querySelector('h3').textContent);
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
       dialog.showModal();
       dialog.scrollTop = 0;
     });
