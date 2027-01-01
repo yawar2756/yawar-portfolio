@@ -51,9 +51,9 @@ Muhammad Yaseen and I built the original campus station for Government Polytechn
 
 ### 2. Clinic Management System
 
-A Django and PostgreSQL training demo for booking visits, reviewing requests and simulating payments. Use fictional details only.
+**Under development** · Private repository
 
-[Clinic directory](https://clinic-directory.onrender.com/) · Private source
+A Django and PostgreSQL project for scheduling appointments, reviewing requests and tracking payments.
 
 ### 3. DSA Roadmap Tracker
 

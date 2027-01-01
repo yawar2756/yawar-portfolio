@@ -27,7 +27,16 @@ for (const project of data.hasPart) {
   const metadata = JSON.parse(article.split('application/ld+json">')[1].split('</script>')[0]);
   assert.equal(metadata.url,project.url);
   assert.equal(metadata.headline,project.name);
-  assert(article.includes('href="' + metadata.about.url + '"'));
+  if (page === 'work-clinic.html') {
+    assert.equal(metadata.about.creativeWorkStatus, 'Under development');
+    assert(!metadata.about.url);
+    for (const source of [article, html]) {
+      assert(source.includes('Under development'));
+      assert(!source.includes('clinic-directory.onrender.com'));
+    }
+  } else {
+    assert(article.includes('href="' + metadata.about.url + '"'));
+  }
   assert(article.includes('class="flow"'));
   assert(article.includes('rel="canonical" href="' + project.url + '"'));
   assert(fs.existsSync(new URL(metadata.image).pathname.slice(1)));
